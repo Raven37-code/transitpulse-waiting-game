@@ -41,3 +41,19 @@ plt.ylabel("Bus Delay (minutes)")
 plt.tight_layout()
 plt.savefig("visuals/headway_vs_delay.png", dpi=300)
 plt.show()
+# Categorize headway patterns
+df["headway_category"] = df["headway_minutes"].apply(
+    lambda x: (
+        "Short headway" if x < 5
+        else "Normal headway" if x <= 15
+        else "Long headway"
+    ) if pd.notna(x) else "First bus"
+)
+
+# Compare average delays by headway category
+category_analysis = df.groupby(
+    "headway_category"
+)["delay_minutes"].mean()
+
+print("\nAverage delay by headway category:")
+print(category_analysis.round(2))
