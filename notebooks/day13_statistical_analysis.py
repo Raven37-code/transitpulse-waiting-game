@@ -15,7 +15,11 @@ df = df.sort_values("actual_time")
 df["headway_minutes"] = (
     df["actual_time"].diff().dt.total_seconds() / 60
 )
-
+# Export individual bus headways for Power BI
+df[["bus_id", "headway_minutes"]].to_csv(
+    "data/processed/bus_headways.csv",
+    index=False
+)
 # Display data
 print(df[["bus_id", "delay_minutes", "headway_minutes"]])
 
